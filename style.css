@@ -17,6 +17,8 @@ nav a[aria-current] { background: var(--ink); color: #fff; }
 nav svg { width: 28px; border-radius: 4px; }
 
 main { flex: 1; display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 440px), 1fr)); }
+/* With two columns, a last card that is alone takes the whole row. */
+@media (min-width: 880px) and (max-width: 1319px) { article:last-child:nth-child(odd) { grid-column: 1 / -1; } }
 article { display: flex; flex-direction: column; align-items: flex-start; padding: clamp(24px, 3.4vw, 48px) var(--gutter) clamp(32px, 4vw, 56px); }
 .picture { width: 100%; max-width: 760px; margin-bottom: 20px; border-radius: 20px; overflow: hidden; box-shadow: 0 8px 0 rgb(0 0 0 / .22); }
 .picture img { display: block; width: 100%; height: auto; }
